@@ -1,15 +1,30 @@
 package com.mypass.urlshortner;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 class EncodeControllerTests {
 
+	@Autowired
+	private MockMvc mockMvc;
+
 	@Test
-	void testEncode() {
-		assertEquals(1, 2);
+	void testEncode() throws Exception {
+		mockMvc.perform(post("/encode")
+				.contentType(MediaType.APPLICATION_JSON)
+				.content("{\"url\": \"https://example.com\"}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.ShortenedUrl").value("request url https://example.com"));
 	}
 
 }
