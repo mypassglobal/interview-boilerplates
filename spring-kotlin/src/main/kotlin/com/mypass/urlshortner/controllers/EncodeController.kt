@@ -12,7 +12,6 @@ class EncodeController {
 
     @PostMapping("/encode")
     fun encode(@RequestBody encodeRequest: EncodeRequest): ResponseEntity<EncodeResponse> {
-        val response = "request url ${encodeRequest.url}"
-        return ResponseEntity.ok(EncodeResponse(response))
+        throw UnsupportedOperationException("Not implemented")
     }
 }

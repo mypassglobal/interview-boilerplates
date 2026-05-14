@@ -23,3 +23,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Required for integration tests (WebApplicationFactory)
+public partial class Program { }

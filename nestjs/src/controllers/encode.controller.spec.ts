@@ -1,23 +1,24 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { EncodeController } from './encode.controller';
-import { AppService } from '../services/app.service';
-import { NotImplementedException } from '@nestjs/common';
+import { INestApplication } from '@nestjs/common';
+import * as request from 'supertest';
+import { AppModule } from '../app.module';
 
 describe('EncodeController', () => {
-  let encodeController: EncodeController;
+  let app: INestApplication;
 
   beforeEach(async () => {
-    const app: TestingModule = await Test.createTestingModule({
-      controllers: [EncodeController],
-      providers: [AppService],
+    const moduleFixture: TestingModule = await Test.createTestingModule({
+      imports: [AppModule],
     }).compile();
 
-    encodeController = app.get<EncodeController>(EncodeController);
+    app = moduleFixture.createNestApplication();
+    await app.init();
   });
 
-  describe('encode', () => {
-    it('should encode url"', () => {
-      throw new NotImplementedException();
-    });
+  it('should encode a URL', () => {
+    return request(app.getHttpServer())
+      .post('/encode')
+      .send({ url: 'https://example.com' })
+      .expect(200);
   });
 });

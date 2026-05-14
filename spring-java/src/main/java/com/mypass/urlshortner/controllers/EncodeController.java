@@ -11,8 +11,6 @@ import com.mypass.urlshortner.models.EncodeResponse;
 public class EncodeController {
     @PostMapping("/encode")
     public ResponseEntity<EncodeResponse> encode(@RequestBody EncodeRequest encodeRequest) {
-        String response = String.format("request url %s", encodeRequest.url);
-
-        return ResponseEntity.ok(new EncodeResponse(response));
+        throw new UnsupportedOperationException("Not implemented");
     }
 }

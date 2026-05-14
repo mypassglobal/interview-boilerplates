@@ -15,5 +15,5 @@ public class EncodeController : ControllerBase
     }
 
     [HttpPost]
-    public IEnumerable<EncodeResponse> Post(EncodeRequest encodeRequest) => throw new NotImplementedException();
+    public ActionResult<EncodeResponse> Post(EncodeRequest encodeRequest) => throw new NotImplementedException();
 }

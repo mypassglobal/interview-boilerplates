@@ -9,7 +9,6 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -19,12 +18,10 @@ class EncodeControllerTests {
 	private MockMvc mockMvc;
 
 	@Test
-	void testEncode() throws Exception {
+	void shouldEncodeUrl() throws Exception {
 		mockMvc.perform(post("/encode")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("{\"url\": \"https://example.com\"}"))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.ShortenedUrl").value("request url https://example.com"));
+				.andExpect(status().isOk());
 	}
-
 }
