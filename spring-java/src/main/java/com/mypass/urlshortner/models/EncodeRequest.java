@@ -1,5 +1,13 @@
 package com.mypass.urlshortner.models;
 
 public class EncodeRequest {
-    public String url;
+    private String url;
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
 }

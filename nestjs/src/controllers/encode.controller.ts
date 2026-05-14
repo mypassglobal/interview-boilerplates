@@ -1,14 +1,11 @@
 import { Controller, NotImplementedException, Post, Body } from '@nestjs/common';
-import { AppService } from '../services/app.service';
-import { EncodeRequest } from '../models/EncodeRequest';
-import { EncodeResponse } from '../models/EncodeResponse';
+import { EncodeRequest } from '../models/encode-request.model';
+import { EncodeResponse } from '../models/encode-response.model';
 
 @Controller()
 export class EncodeController {
-  constructor(private readonly appService: AppService) {}
-
   @Post('/encode')
-  encode(@Body() encodeReqeust: EncodeRequest): EncodeResponse {
-    throw new NotImplementedException
+  encode(@Body() encodeRequest: EncodeRequest): EncodeResponse {
+    throw new NotImplementedException();
   }
 }

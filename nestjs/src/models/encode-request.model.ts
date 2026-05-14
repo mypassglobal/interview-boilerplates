@@ -1,4 +1,3 @@
 export class EncodeRequest {
-    url: string;
-  }
-  
+  url: string;
+}

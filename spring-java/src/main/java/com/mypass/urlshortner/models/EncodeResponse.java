@@ -1,9 +1,17 @@
 package com.mypass.urlshortner.models;
 
 public class EncodeResponse {
-    public String ShortenedUrl;
+    private String shortUrl;
 
-    public EncodeResponse (String ShortenedUrl) {
-        this.ShortenedUrl = ShortenedUrl;
+    public EncodeResponse(String shortUrl) {
+        this.shortUrl = shortUrl;
+    }
+
+    public String getShortUrl() {
+        return shortUrl;
+    }
+
+    public void setShortUrl(String shortUrl) {
+        this.shortUrl = shortUrl;
     }
 }

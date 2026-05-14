@@ -1,5 +1,5 @@
 package com.mypass.urlshortner.models
 
-data class EncodeResponse (
-    var shortenedUrl: String
+data class EncodeResponse(
+    val shortUrl: String
 )
